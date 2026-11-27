@@ -35,9 +35,9 @@ extra-keys = [[ESC, TAB, CTRL, LEFT, RIGHT, DOWN, UP]]
 2. 按b或c快速启动
 ```
 #/etc/profile或者~/.bashrc以及~/.zshrc
-alias b="cd ~/Bash-English-Training && ./2.1.4.sh -p -t txt"
-alias z="cd ~/Bash-English-Training && ./2.1.4-zsh.sh -p -t txt"
-alias a="cd ~/Bash-English-Training && ./2.1.4-ash.sh -p -t txt"
+alias b="cd ~/Bash-English-Training && ./b.sh -p -t txt"
+alias z="cd ~/Bash-English-Training && ./z.sh -p -t txt"
+alias a="cd ~/Bash-English-Training && ./a.sh -p -t txt"
 alias c="cd ~/C-English-Training && ./a.out -p -t txt"
 ```
 3. termux:styling的建议color为Neon，font为D2 Coding或losevka以及inconsolata，其他本地字体还有SarasaFixedSC-Regular.ttf ，包含在https://github.com/be5invis/Sarasa-Gothic/releases 项目中
@@ -98,7 +98,7 @@ access |英 ['ækses]  美 ['æksɛs]| vt. 使用；存取；接近/n. 进入；
 
 ### 2.x.x版本
 
-- 词表内增加自定义符号: `& () <> n. v. vt. vi. adj. adv. prep. conj.`
+- 词表内增加自定义符号: `& [] () <> n. v. vt. vi. adj. adv. prep. conj.`
 ```markdown
 access	n.入口，享用机会vt.进入，<计算机>存取
 ```

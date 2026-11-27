@@ -1586,7 +1586,7 @@ if [[  $whereb -eq $((COLUMN))  ]] ;then
 sii=0;
 dian=0;
 while [[  $sii -le ${#scanf}  ]] ;do
-[[  "${scanf:sii:1}" == [a-z\.\(\)\<\>\&]  ]] &&  dian=$((dian+1))
+[[  "${scanf:sii:1}" =~ [!-~]  ]] &&  dian=$((dian+1))
 sii=$((sii+1));
 done
 [[  $((${#scanf}*2+$la+9-$COLUMN)) -eq $dian  ]] && ascanf="$Back $Back"
@@ -1610,7 +1610,7 @@ if [[  $wherec -eq $((COLUMN-2))  ]] ;then
 sii=0;
 dian=0;
 while [[  $sii -le ${#scanf}  ]] ;do
-[[  "${scanf:sii:1}" == [a-z\.\(\)\<\>\&]  ]] &&  dian=$((dian+1))
+[[  "${scanf:sii:1}" =~ [!-~]  ]] &&  dian=$((dian+1))
 sii=$((sii+1));
 done
 [[  $((${#scanf}*2+$la+9-$COLUMN)) -eq $dian  ]] && printf "\033[1C"
@@ -1664,7 +1664,7 @@ fi
 break
 done
 if [[  "$which" == "zh"  ]] && [[  $vback -ne 1  ]] ;then
-if [[  "$ascanf" !=  [a-z\.\(\)\<\>\&]  ]] && (([[  $whereb -eq $((COLUMN-2))  ]] &&  [[  "${scanf:$((${#scanf}-2)):1}" !=  [a-z\.\(\)\<\>\&]  ]]) || ( [[  $((whereb)) -ne $((COLUMN-1)) ]] && [[  $reg2 == " \b\033[1C"  ]] ) || ( [[  $now4 -eq 1  ]]  &&  [[  $wherec -eq $COLUMN  ]] && now4= )) ;then
+if [[ !  "$ascanf" =~ [!-~]  ]] && (([[  $whereb -eq $((COLUMN-2))  ]] &&  [[ !  "${scanf:$((${#scanf}-2)):1}" =~ [!-~]  ]]) || ( [[  $((whereb)) -ne $((COLUMN-1)) ]] && [[  $reg2 == " \b\033[1C"  ]] ) || ( [[  $now4 -eq 1  ]]  &&  [[  $wherec -eq $COLUMN  ]] && now4= )) ;then
 whereb="${pos1/#*;/""}" && [[  $whereb -eq $((COLUMN))  ]] && ascanf="~$ascanf" && needo=1
 else
 whereb="${pos1/#*;/""}"
@@ -1684,9 +1684,9 @@ now4=
 if [[  ${vback} == ""   ]];then
 [[  "$which" == "en"  ]] && break
 if [[  "$pos1" != "$pos2"  ]] ;then
-[[  $whereb -eq $((COLUMN-1))  ]] && [[  "$ascanf" ==  [a-z\.\(\)\<\>\&]  ]] && now4=1 && wherec="${pos2/#*;/""}"
+[[  $whereb -eq $((COLUMN-1))  ]] && [[ !  "$ascanf" =~ [!-~]  ]] && now4=1 && wherec="${pos2/#*;/""}"
 
-if [[  "$ascanf" !=   [a-z\.\(\)\<\>\&]   ]]   ; then
+if [[ !  "$ascanf" =~ [!-~]   ]]   ; then
 wherec="${pos2/#*;/""}"
 Pos="$((wherec-whereb))"
 [[  "$Pos" -eq "1"  ]] && now3=1 && needo= #防止第二行使用第一行的needo
@@ -1694,7 +1694,7 @@ fi
 break
 else
 wherec="${pos2/#*;/""}"
-[[  $wherec -eq $COLUMN  ]] && [[  "$ascanf" ==  [a-z\.\(\)\<\>\&]  ]] && needo=0 && now3=2 && break
+[[  $wherec -eq $COLUMN  ]] && [[  "$ascanf" =~ [!-~]  ]] && needo=0 && now3=2 && break
 break
 fi
 fi
@@ -1766,7 +1766,7 @@ now=
 wherec="${pos2/#*;/""}"
 if [[  "$pos1" != "$pos2"  ]] ;then
 
-if [[   "$which" == "zh"  ]] && [[  "$ascanf" !=   [a-z\.\(\)\<\>\&]   ]]  &&  [[  "$vback" != "1"  ]]  ; then
+if [[   "$which" == "zh"  ]] && [[ ! "$ascanf" =~ [!-~]   ]]  &&  [[  "$vback" != "1"  ]]  ; then
 whereb="${pos1/#*;/""}"
 Pos="$((wherec-whereb))"
 [[  "$Pos" -eq "1"  ]] && now3=1 && needo= #防止第二行使用第一行的needo
@@ -1774,7 +1774,7 @@ fi
 else
 [[  "$which" == "en"  ]] && break
 if [[   "$which" == "zh"  ]] && [[  "$vback" -ne  "1"  ]] ;then
-[[  $wherec -eq $COLUMN  ]] && [[  "$ascanf" ==  [a-z\.\(\)\<\>\&]  ]] && needo=0 && now3=2 && break
+[[  $wherec -eq $COLUMN  ]] && [[  "$ascanf" =~ [!-~]  ]] && needo=0 && now3=2 && break
 [[  $wherec -eq $COLUMN  ]]  && printf   " " && needo=1 && continue
 fi
 
@@ -1848,7 +1848,7 @@ need6n=
 
 
 whereb="${pos1/#*;/""}"
-[[  $whereb -eq $((COLUMN))  ]] && [[   "$which" == "zh"  ]] && [[  "$ascanf" !=   [a-z\.\(\)\<\>\&]   ]]  &&  [[  "$vback" != "1"  ]] && [[  $needo -ne 1  ]]  && printf   " " && needo=1;
+[[  $whereb -eq $((COLUMN))  ]] && [[   "$which" == "zh"  ]] && [[ ! "$ascanf" =~ [!-~]   ]]  &&  [[  "$vback" != "1"  ]] && [[  $needo -ne 1  ]]  && printf   " " && needo=1;
 while true;do
 printf  "${ascanf}"  
 [[  "$vback" != "1"  ]] && [[  "$ascanf" != ""  ]]  &&  [[  "$bscanf" == ""  ]]  &&  ififright && stty -echo && return 22
@@ -1865,8 +1865,8 @@ now=
 
 wherec="${pos2/#*;/""}"
 if [[  "$pos1" != "$pos2"  ]] ;then
-[[  $wherec -eq $((COLUMN+1))  ]] && [[  "$ascanf" ==  [a-z\.\(\)\<\>\&]   ]] && now3=2 && break
-if [[   "$which" == "zh"  ]] && [[  "$ascanf" !=  [a-z\.\(\)\<\>\&]   ]]  &&  [[  "$vback" != "1"  ]]  ; then
+[[  $wherec -eq $((COLUMN+1))  ]] && [[  "$ascanf" =~ [!-~]   ]] && now3=2 && break
+if [[   "$which" == "zh"  ]] && [[ ! "$ascanf" =~ [!-~]   ]]  &&  [[  "$vback" != "1"  ]]  ; then
 [[  $whereb -eq $COLUMN  ]]  && needo=1
 Pos="$((wherec-whereb))"
 [[  "$wherec" -eq "$((COLUMN+1))"  ]]  && now3=1 && needo= #防止第二行使用第一行的needo
@@ -1936,8 +1936,8 @@ answer2_raw="$(echo "${answer2:-n1}" | sed "s/[\;，；]/,/g" )"  #替换成,形
 answerd="$(echo "${answer2_raw:-n1}" | sed "s/[a-z][a-z.]*/,/g" | tr -s "," )"  #替换成,形式
 answerd_explict="$answerd"
 [[  "${answerd_explict:0:1}"  == ","  ]] && answerd_explict="${answerd_explict:1}"
-answerd_simplify="$(printf "%s" "${answerd}" | sed -e 's/<[^>]*>//g' -e 's/([^)]*)//g' | awk 'BEGIN{FS=","}{for (i=1; i<=NF; i++) if ($i != "") { printf $i; printf "," } }' 2>/dev/null )"
-answerd="$(echo "${answerd:-n}" | sed -e 's/<[^>]*>//g' -e 's/([^)]*)//g'  | awk 'BEGIN{FS="[,，]";RS="\n"}{for (i=1; i<=NF; i++) if ($i != "") print $i}' 2>/dev/null )"  #不为空就print
+answerd_simplify="$(printf "%s" "${answerd}" | sed -e 's/\[[^]]*]//g' -e 's/<[^>]*>//g' -e 's/([^)]*)//g' | awk 'BEGIN{FS=","}{for (i=1; i<=NF; i++) if ($i != "") { printf $i; printf "," } }' 2>/dev/null )"
+answerd="$(echo "${answerd:-n}" | sed -e 's/\[[^]]*]//g' -e 's/<[^>]*>//g' -e 's/([^)]*)//g'  | awk 'BEGIN{FS="[,，]";RS="\n"}{for (i=1; i<=NF; i++) if ($i != "") print $i}' 2>/dev/null )"  #不为空就print
 
 answer2s="$(printf "%s" "$answer2_raw" | sed "s/,/\n/g" )" #替换成\n形式
 
@@ -2160,10 +2160,10 @@ L=$((L-1))
 
 reg2=" $Back $Back"
 if [[  $needo -eq 1  ]] && [[  "$now2" -eq 1  ]] ;then 
-[[  "${scanf:$L}"  != [a-z\.\(\)\<\>\&]  ]] && printf " "
-[[  "${scanf:$L}"  == [a-z\.\(\)\<\>\&]  ]] && printf "\033[1C "
+[[ !  "${scanf:$L}"  =~ [!-~]  ]] && printf " "
+[[  "${scanf:$L}"  =~ [!-~]  ]] && printf "\033[1C "
 fi
-[[  "${scanf:$L}"  == [a-z\.\(\)\<\>\&]  ]] && reg2=" \b\033[1C"
+[[  "${scanf:$L}"  =~ [!-~]  ]] && reg2=" \b\033[1C"
 
 [[  $needo -eq 1  ]] && [[  "$now2" -eq 1  ]] && reg2="$reg2\b"
 
@@ -2171,14 +2171,14 @@ fi
 
 [[  "$now2" -eq 1  ]]   &&  printf  "$reg2" && scanf="${scanf:0:$L}" && now2=  continue
 
-[[  "$L"  -ge "0"  ]] && [[  "${scanf:$L}"  == [a-z\.\(\)\<\>\&]  ]]  &&  printf  "$Back $Back" && scanf="${scanf:0:$L}" && continue
+[[  "$L"  -ge "0"  ]] && [[  "${scanf:$L}"  =~ [!-~]  ]]  &&  printf  "$Back $Back" && scanf="${scanf:0:$L}" && continue
 scanf="${scanf:0:$L}"
 reg4="$Backs$Block$Backs"
 [[  "$now3" -eq "1"  ]] && reg4="$Back $Back"
 [[  "$Ll"  -ge "1"  ]] && [[  "$windows" !=  "y"  ]] &&  printf "$reg4"   && continue
 
 continue
-elif [[  $ascanf  =~  [a-z\.\(\)\<\>\&]  ]];then
+elif [[  $ascanf  =~ [!-~]  ]];then
 
 [[  $kblock -eq 1  ]] && [[  $ascanf != '.'  ]] && ascanf= && continue
 [[  $now2 -eq 1  ]] && [[  $needo -ne 1  ]] && printf "\n"
@@ -2186,7 +2186,7 @@ elif [[  $ascanf  =~  [a-z\.\(\)\<\>\&]  ]];then
 scanf="$(printf "$scanf$ascanf")"
 ascanf="$ascanf"
 continue
-elif [[  $ascanf  ==  [\'0-9A-Z'~!@#$^*_+{}|:"?/;][=-`'${_1B5B}]  ]];then # 同步删除[a-z\.\(\)\<\>\&]
+elif [[  $ascanf  ==  [\'0-9A-Z'~!@#$^*_+{}|:"?/;=-`'${_1B5B}]  ]];then # 同步删除[!-~]
 ascanf=
 continue
 
@@ -2221,7 +2221,7 @@ break
 elif [[  $ascanf  ==  '	'  ]] ;then
 ascanf=
 scanfd="$(echo "${scanf}"  |  sed "s/[a-z][a-z\.]*/，/g" )"
-scanfd="$(printf "%s" "${scanfd}" | tr -d "&" | sed -e 's/<[^>]*>//g' -e 's/([^)]*)//g' )"
+scanfd="$(printf "%s" "${scanfd}" | tr -d "&" | sed -e 's/\[[^]]*]//g' -e 's/<[^>]*>//g' -e 's/([^)]*)//g' )"
 IFS=$ENTER
 
 read -s -n1  -t1 s_canf 
@@ -2582,7 +2582,7 @@ stty -echo
 scanfd="$(echo "${scanf}"  |  sed "s/[a-z][a-z\.]*/，/g" )"
 [[  "${scanfd:0:1}"  == "，"  ]] && scanfd="${scanfd:1}"
 [[  "${scanfd:$((${#scanfd}-1)):1}"  == "，"  ]] && return 2
-scanfd="$(printf "%s" "${scanfd}" | tr -d "&" | sed -e 's/<[^>]*>//g' -e 's/([^)]*)//g' | awk 'BEGIN{FS="，";RS="\n"}{for (i=1; i<=NF; i++) if ($i != "") print $i}'  2>/dev/null )"
+scanfd="$(printf "%s" "${scanfd}" | tr -d "&" | sed -e 's/\[[^]]*]//g' -e 's/<[^>]*>//g' -e 's/([^)]*)//g' | awk 'BEGIN{FS="，";RS="\n"}{for (i=1; i<=NF; i++) if ($i != "") print $i}'  2>/dev/null )"
 
 
 thelast="$(printf "${scanfd:-n1}" | tail -n1 )"
@@ -2944,7 +2944,7 @@ for t in `seq $iq`;do
 tt=t
 t1=$((tt-1))
 id="${inquiry:$t1:1}"
-if [[  `ccat $id`  -le  8230   ]];then ##
+if [[  `ccat $id`  -le  8230   ]];then ##11903
 counts=$((counts+1))
 else
 counts=$((counts+2))
@@ -3128,7 +3128,7 @@ question1="$(tprep0 "$question")"
 la=${#answer1}
 la2=$((${#question1}*2))
 for i in $(seq ${#question1});do
-if [[  "${question1:i:1}" == [a-z\.\(\)\<\>\&\;\,\~]  ]] ;then
+if [[  "${question1:i:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -3289,7 +3289,7 @@ am4="$p"
 theam="$am1"
 la=$((${#am1}*2-2))
 for i in $(seq ${#am1});do
-if [[  "${am1:i:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${am1:i:1}" =~ [!-~]  ]] ;then
 la=$((la-1))
 fi
 done
@@ -3299,7 +3299,7 @@ down_1=
 
 la=$((${#am2}*2-2))
 for i in $(seq ${#am2});do
-if [[  "${am2:i:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${am2:i:1}" =~ [!-~]  ]] ;then
 la=$((la-1))
 fi
 done
@@ -3309,7 +3309,7 @@ down_2=
 
 la=$((${#am3}*2-2))
 for i in $(seq ${#am3});do
-if [[  "${am3:i:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${am3:i:1}" =~ [!-~]  ]] ;then
 la=$((la-1))
 fi
 done
@@ -3319,7 +3319,7 @@ down_3=
 
 la=$((${#am4}*2-2))
 for i in $(seq ${#am4});do
-if [[  "${am4:i:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${am4:i:1}" =~ [!-~]  ]] ;then
 la=$((la-1))
 fi
 done
@@ -3560,7 +3560,7 @@ pureanswerd="$(printf "$answer1 \033[1m$answer2\033[0m")"
 
 iq=$((${#question}*2))
 for i in $(seq ${#question});do
-if [[  "${question:i:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${question:i:1}" =~ [!-~]  ]] ;then
 iq=$((iq-1))
 fi
 done
@@ -3839,7 +3839,7 @@ done
 
 modify(){
 if [[  "$auto" != "1"  ]];then
-printf "\033[1m$1" | sed -e "s/</${_m0}</g" -e "s/>/>${_m1}/g" -e "s/(/${_m0}(/g" -e "s/)/)${_m1}/g" -e "s/p/${_m0}p/g" -e "s/a/${_m0}a/g" -e "s/c/${_m0}c/g" -e "s/v/${_m0}v/g" -e "s/n/${_m0}n/g" -e "s/a/${_m0}a/g" -e "s/\./\.${_m1}/g"
+printf "\033[1m" && printf "$1" | sed -e "s/\[/${_m0}\[/g" -e "s/]/]${_m1}/g" -e "s/</${_m0}</g" -e "s/>/>${_m1}/g" -e "s/(/${_m0}(/g" -e "s/)/)${_m1}/g" -e "s/p/${_m0}p/g" -e "s/a/${_m0}a/g" -e "s/c/${_m0}c/g" -e "s/v/${_m0}v/g" -e "s/n/${_m0}n/g" -e "s/a/${_m0}a/g" -e "s/\./\.${_m1}/g"
 else
 printf "\033[1m$1"
 fi
@@ -3949,7 +3949,7 @@ question1="$(tprep0 "$question")"
 la=${#answer1}
 la2=$((${#question1}*2))
 for i in $(seq ${#question1});do
-if [[  "${question1:i-1:1}" == [a-z\.\(\)\<\>\&\;\,\~]  ]] ;then
+if [[  "${question1:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -4035,7 +4035,7 @@ question1="$(tprep0 "$question")"
 la=${#answer1}
 la2=$((${#question1}*2))
 for i in $(seq ${#question1});do
-if [[  "${question1:i-1:1}" == [a-z\.\(\)\<\>\&\;\,\~]  ]] ;then
+if [[  "${question1:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -4105,7 +4105,7 @@ answer2="$(printf "%s" "$pureanswe" | awk 'BEGIN{FS="	"}{printf $NF}' )"
 la=${#question}
 la2=$((${#answer2}*2))
 for i in $(seq ${#answer2});do
-if [[  "${answer2:i-1:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${answer2:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -4233,7 +4233,7 @@ answer2=`echo "$pureanswe" | awk 'BEGIN{FS="	"}{printf $NF}' `
 la=${#answer1}
 la2=$((${#question1}*2))
 for i in $(seq ${#question1});do
-if [[  "${question1:i-1:1}" == [a-z\.\(\)\<\>\&\;\,\~]  ]] ;then
+if [[  "${question1:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -4316,7 +4316,7 @@ answer2=`echo "$pureanswe" | awk 'BEGIN{FS="	"}{printf $NF}'  `
 la=${#answer1}
 la2=$((${#question1}*2))
 for i in $(seq ${#question1});do
-if [[  "${question1:i-1:1}" == [a-z\.\(\)\<\>\&\;\,\~]  ]] ;then
+if [[  "${question1:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
@@ -4394,7 +4394,7 @@ pureanswerd="$(printf "$answer1 $(modify "$answer2")\033[0m")"
 la=${#question}
 la2=$((${#answer2}*2))
 for i in $(seq ${#answer2});do
-if [[  "${answer2:i-1:1}" == [a-z\.\(\)\<\>\&]  ]] ;then
+if [[  "${answer2:i-1:1}" =~ [!-~]  ]] ;then
 la2=$((la2-1))
 fi
 done
