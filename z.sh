@@ -2154,18 +2154,6 @@ reg4="$Backs$Block$Backs"
 [[  "$Ll"  -ge "1"  ]] && [[  "$windows" !=  "y"  ]] &&  printf "$reg4"   && continue
 
 continue
-elif [[  $ascanf  =~ [!-~]  ]];then
-
-[[  $kblock -eq 1  ]] && [[  $ascanf != '.'  ]] && ascanf= && continue
-[[  $now2 -eq 1  ]] && [[  $needo -ne 1  ]] && printf "\n"
-[[  $now2 -eq 1  ]] && [[  $needo -eq 1  ]] && printf "\033[4C"  && needo=
-scanf="$(printf "$scanf$ascanf")"
-ascanf="$ascanf"
-continue
-elif [[  $ascanf  ==  [\'0-9A-Z'~!@#$^*_+{}|:"?/;=-`'${_1B5B}]  ]];then # 同步删除[!-~]
-ascanf=
-continue
-
 
 elif [[  $ascanf  ==  [' ',，]  ]];then
 [[  $now2 -eq 1  ]] && [[  $needo -eq 1  ]] && printf "\n" 
@@ -2173,8 +2161,19 @@ elif [[  $ascanf  ==  [' ',，]  ]];then
 scanf="$scanf"，
 ascanf="，"
 thelast=
-
 continue
+
+elif [[  $ascanf  =~ [!-~]  ]];then
+[[  $kblock -eq 1  ]] && [[  $ascanf != '.'  ]] && ascanf= && continue
+[[  $now2 -eq 1  ]] && [[  $needo -ne 1  ]] && printf "\n"
+[[  $now2 -eq 1  ]] && [[  $needo -eq 1  ]] && printf "\033[4C"  && needo=
+scanf="$(printf "$scanf$ascanf")"
+ascanf="$ascanf"
+continue
+elif [[  $ascanf  ==  [\'0-9A-Z'~!@#$^*_+{}|:"?;=-`'${_1B5B}]  ]];then # 同步删除[!-~]
+ascanf=
+continue
+
 elif [[  `ccat $ascanf`  ==  `ccat $D`  ]];then
 ascanf=
 printf "\n\r\033[0m"
