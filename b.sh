@@ -1684,7 +1684,7 @@ now4=
 if [[  ${vback} == ""   ]];then
 [[  "$which" == "en"  ]] && break
 if [[  "$pos1" != "$pos2"  ]] ;then
-[[  $whereb -eq $((COLUMN-1))  ]] && [[ !  "$ascanf" =~ [!-~]  ]] && now4=1 && wherec="${pos2/#*;/""}"
+[[  $whereb -eq $((COLUMN-1))  ]] && [[  "$ascanf" =~ [!-~]  ]] && now4=1 && wherec="${pos2/#*;/""}"
 
 if [[ !  "$ascanf" =~ [!-~]   ]]   ; then
 wherec="${pos2/#*;/""}"
