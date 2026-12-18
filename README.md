@@ -70,11 +70,12 @@ alias c="cd ~/C-English-Training && ./a.out -p -t txt"
     - 按`v`仅打印例句
     - 按`V`打印例句后跳过
     - 按`S/s`跳过
+    - 按`j`查询json词典
     - 按回车以继续
 - `CTRL+Z` 暂停，然后 `fg` 继续
 - `CTRL+C` 退出
 - `CTRL+D` 查询词表单词
-- `TAB`键答题提示
+- 双击`TAB`键答题提示
 
 ## txt文件格式
 
