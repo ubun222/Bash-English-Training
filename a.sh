@@ -4038,7 +4038,7 @@ do
 if [[  ${passd:-0} -eq 1  ]] ;then
     [[  "$RC" -eq 0  ]] && r1=$((r1-1)) && r2=$((r2)) && n=$((n-1))
     #m=$(echo "$rangem" | sed -n "$m,${m}p")
-    [[  $((constn)) -eq $gcounts  ]] && echo 过关了!!!  && return 0
+    [[  $((constn)) -eq $gcounts  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 
 if [[  $random == 1 ]];then
@@ -4125,7 +4125,7 @@ do
 if [[  "$passd" -eq 1  ]] ;then
     [[  "$RC" -eq "0"  ]] && r1=$((r1-1)) && r2=$((r2)) && m=$((m-1))
        # m2="$(echo "$rangem" | sed -n "$m2,${m2}p")"
-    [[  "$((constn))" -eq "$gcounts"  ]] && echo 过关了!!!  && return 0
+    [[  "$((constn))" -eq "$gcounts"  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 
 
@@ -4197,7 +4197,7 @@ do
 if [[  "$passd" -eq 1  ]] ;then
     [[  "$RC" -eq "0"  ]] && r1=$((r1-1)) && r2=$((r2)) && m=$((m-1))
        # m2="$(echo "$rangem" | sed -n "$m2,${m2}p")"
-    [[  "$((constn))" -eq "$gcounts"  ]] && echo 过关了!!!  && return 0
+    [[  "$((constn))" -eq "$gcounts"  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 
 if [[  $random == 1 ]];then
@@ -4326,7 +4326,7 @@ do
 if [[  "$passd" -eq 1  ]] ;then
     [[  "$RC" -eq 0  ]] && rdm1=$((rdm1-1)) && rdm2=$((rdm2)) && n=$((n-1))
     #m=$(echo "$rangem" | sed -n "$m,${m}p")
-    [[  $((constn)) -eq $gcounts  ]] && echo 过关了!!!  && return 0
+    [[  $((constn)) -eq $gcounts  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 if [[  $random -eq 1  ]];then
 rdm1=$((rdm1+1))
@@ -4412,7 +4412,7 @@ do
 if [[  "$passd" -eq 1  ]] ;then
     [[  "$RC" -eq "0"  ]] && rdm1=$((rdm1-2)) && rdm2=$((rdm2)) && m=$((m-2))
        # m2="$(echo "$rangem" | sed -n "$m2,${m2}p")"
-    [[  "$((constn))" -eq "$gcounts"  ]] && echo 过关了!!!  && return 0
+    [[  "$((constn))" -eq "$gcounts"  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 
 if [[  $random -eq 1 ]];then
@@ -4487,7 +4487,7 @@ do
 if [[  "$passd" -eq 1  ]] ;then
     [[  "$RC" -eq "0"  ]] && rdm1=$((rdm1-2)) && rdm2=$((rdm2)) && m=$((m-2))
        # m2="$(echo "$rangem" | sed -n "$m2,${m2}p")"
-    [[  "$((constn))" -eq "$gcounts"  ]] && echo 过关了!!!  && return 0
+    [[  "$((constn))" -eq "$gcounts"  ]] && echo "${strs}" && echo 过关了!!!  && return 0
 fi
 
 if [[  "$random" -eq "1"  ]];then
