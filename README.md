@@ -8,7 +8,7 @@ apk add bash
 apk add git
 git clone --depth 1 git@github.com:ubun222/Bash-English-Training.git
 cd Bash-English-Training
-bash ./b.sh -api  # 答题辅助 通关模式 优化ish
+bash ./b.sh -api  # 答题辅助 过关模式 优化ish
 ```
 
 在Termux中运行：
@@ -16,7 +16,7 @@ bash ./b.sh -api  # 答题辅助 通关模式 优化ish
 apt-get install git
 git clone --depth 1 git@github.com:ubun222/Bash-English-Training.git
 cd Bash-English-Training
-bash ./b.sh -ap  # 答题辅助 通关模式
+bash ./b.sh -ap  # 答题辅助 过关模式
 ```
 
 若安装git或bash失败，请先update和upgrade包管理命令。
@@ -46,9 +46,9 @@ alias c="cd ~/C-English-Training && ./a.out -p -t txt"
 ## 参数
 
 - `-r` 错题集模式（在txt/CORRECT内收集错题）
-- `-R` 剔除模式（直接对当前加载的词表删改）
+- `-R` 删除模式（直接对当前加载的词表删改）
 - `-a` 辅助答题模式（输入中文进行词性和括号内容自动补全）
-- `-p` 通关模式
+- `-p` 过关模式
 - `-s` 词表验证模式（对词表部分进行无误验证）
 - `-i` 优化ish（优化iOS的ish模拟终端）
 - `-j` 加载.json源文件（已不再扩充，因api接口无法再免费使用）

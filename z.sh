@@ -4503,9 +4503,9 @@ done
 
 
 helptxt="$0 [-p [-rR] -a -t txt -i -s -j] *.txt
--p 通关模式(循环答题直到全部做对)
+-p 过关模式(循环答题直到全部做对)
 -r 错题集模式(在txt/CORRECT文件夹内自动收集错题集)
--R 剔除模式(直接对当前加载的词表文件进行读写)
+-R 删除模式(直接对当前加载的词表文件进行读写)
 -a 答题辅助(自动补全adj. v. n.等词性信息)
 -t txt文件夹路径
 -s 验证词表格式
@@ -4521,13 +4521,13 @@ while getopts ":RrsipajhTt:" opt; do
         printf "%s" "$helptxt" && exit 1
         ;;
         p)
-        echo 通关模式 && passd=1
+        echo 过关模式 && passd=1
         ;;
         r)
         echo 错题集模式 && record=1
         ;;
         R)
-        echo 剔除模式 && Record=1
+        echo 删除模式 && Record=1
         ;;
         s)
         echo 验证词表模式 && verify=y
@@ -4555,7 +4555,7 @@ esac
 done
 printf "\033[0m 回车以继续\r"
 read
-[[  "$record" -eq 1   ]] && [[  "$Record" -eq 1   ]] && printf "\033[31m*参数冲突\033[0m\n%s\n%s\n" "-r(错题集模式)" "-R(剔除模式)"  && exit 0
+[[  "$record" -eq 1   ]] && [[  "$Record" -eq 1   ]] && printf "\033[31m*参数冲突\033[0m\n%s\n%s\n" "-r(错题集模式)" "-R(删除模式)"  && exit 0
 [[  "$argn" -gt "1"  ]] && printf "\033[31m*参数冲突\033[0m\n%s\n%s\n%s\n" "-T(Termium)" "-i(ish)"  && exit 0
 stdin
 
