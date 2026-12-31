@@ -6,7 +6,7 @@
 ```bash
 apk add bash
 apk add git
-git clone --depth 1 git@github.com:ubun222/Bash-English-Training.git
+git clone --depth 1 https://github.com/ubun222/Bash-English-Training
 cd Bash-English-Training
 bash ./b.sh -api  # 答题辅助 过关模式 优化ish
 ```
@@ -14,7 +14,7 @@ bash ./b.sh -api  # 答题辅助 过关模式 优化ish
 在Termux中运行：
 ```bash
 apt-get install git
-git clone --depth 1 git@github.com:ubun222/Bash-English-Training.git
+git clone --depth 1 https://github.com/ubun222/Bash-English-Training
 cd Bash-English-Training
 bash ./b.sh -ap  # 答题辅助 过关模式
 ```
